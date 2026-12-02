@@ -1,0 +1,14 @@
+{
+  "name": "cicd-practice-lab",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "lint": "node --check src/shift.mjs && node --check src/cli.mjs && node --check test/shift.test.mjs && node --check scripts/build.mjs && node --check scripts/smoke.mjs && node --check scripts/compadre.mjs",
+    "test": "node --test test/shift.test.mjs",
+    "build": "node scripts/build.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "compadre": "node scripts/compadre.mjs"
+  }
+}
