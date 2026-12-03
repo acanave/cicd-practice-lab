@@ -16,6 +16,14 @@ flowchart LR
 
 ## Get a copy
 
+### AI-assisted setup
+
+Fork the lab in your GitHub account for the hosted exercises. Open your AI coding assistant in the parent folder where you want the lab to live. Paste this prompt with your fork URL. For a local-only rehearsal, use `https://github.com/acanave/cicd-practice-lab.git`.
+
+> Clone `YOUR-FORK-URL` into a new `cicd-practice-lab` folder here. If the folder already exists, ask me where to put the clone. Read `AGENTS.md` and `README.md` in the clone, then tell me how to open a terminal there. From that point on, coach me while I type the lab commands myself.
+
+### Manual setup
+
 1. On GitHub, select **Fork** and create a copy under your account. For partner mode, use [one shared practice fork](docs/partner.md).
 2. Replace `YOUR-USERNAME` below with the fork owner's username.
 
