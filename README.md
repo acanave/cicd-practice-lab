@@ -25,6 +25,28 @@ flowchart LR
 
 **CI** is the feedback loop that turns your pull request red or green. The **delivery** exercise starts after the merge, when a successful push run on `main` publishes a ZIP containing the runnable calculator. That ZIP is the handoff. You can download it, unzip it, and run the exact files the workflow built. The lab ends there, before deployment. [Explore the delivery exercise](docs/06-delivery.md)
 
+## See it on GitHub
+
+These screenshots show what to look for in your own fork. The red and green runs come from the same [demo pull request](https://github.com/acanave/cicd-practice-lab/pull/1).
+
+### 1. Red check after adding the test
+
+In your pull request, open **Checks → Validate**. The red × marks the failed job. Open **Run unit tests** to find the overnight assertion. The build step is skipped. [Open the failed run](https://github.com/acanave/cicd-practice-lab/actions/runs/47037574437)
+
+![GitHub Actions run summary showing Failure and a red × beside Validate on pull request #1.](docs/images/github-red-check.png)
+
+### 2. Green check after pushing the fix
+
+Push the fix to the same branch and open the latest run. Look for **Success** and the green check beside **Validate**. Open the job to see the tests, build, and smoke test pass. [Open the passing run](https://github.com/acanave/cicd-practice-lab/actions/runs/47037709241)
+
+![GitHub Actions run summary showing Success and a green check beside Validate on pull request #1.](docs/images/github-green-check.png)
+
+### 3. Download the build from a successful main run
+
+After merging in your fork, go to **Actions → CI**, open the successful push run for `main`, and scroll to **Artifacts**. Sign in to download **shift-calculator**, then extract the ZIP. The screenshot shows the artifact from a successful push to the public starter. [See the artifact on GitHub](https://github.com/acanave/cicd-practice-lab/actions/runs/47034527977#artifacts)
+
+![GitHub Actions Artifacts panel listing the downloadable shift-calculator build.](docs/images/github-build-artifact.png)
+
 ## Get a copy
 
 You’ll need **Git, Node.js 22 or newer with npm, and an editor** such as VS Code. Use a free GitHub account for the hosted pull request and artifact exercises. To practice locally, clone the public starter and run the same test and build commands on your machine.
