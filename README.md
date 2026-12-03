@@ -2,30 +2,44 @@
 
 [![CI](https://github.com/acanave/cicd-practice-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/acanave/cicd-practice-lab/actions/workflows/ci.yml) [MIT license](LICENSE)
 
-Take a small JavaScript shift calculator from a failing test to an approved pull request and a downloadable build. This local-first training lab needs Git, Node.js 22 or newer with npm, and an editor such as VS Code. GitHub and a free account are needed for hosted checks and review. Light experience opening a terminal and editing files is enough. Allow 65–80 minutes.
+A shift starts at 10 p.m. and ends at 6 a.m. Our calculator says it lasted **−960 minutes**. Your job is to turn that bug into a failing test, get the fix through review, and download a build you can run.
+
+We built this open-source lab so people could practice the work that happens between editing a file and shipping a change. You’ll use a small JavaScript command-line app to see what developers, reviewers, and automated checks each contribute. The exercises run on your machine and in your own GitHub fork, so you have room to experiment.
+
+**Who it’s for.** New developers, students, IT pros getting into DevOps, and anyone who’s seen a red check on a pull request and wondered what to do next. If you’ve opened a terminal and edited a file, you’re ready. Set aside **65–80 minutes** and go [solo](docs/01-setup.md), [pair up](docs/partner.md), or [teach it](docs/instructor.md).
+
+## What runs when you open a pull request?
+
+The [GitHub Actions workflow](.github/workflows/ci.yml) starts a fresh Ubuntu runner with Node.js 22. It installs from the lockfile, checks JavaScript syntax, and runs unit tests with Node’s built-in test runner. If those checks pass, it builds the CLI and smoke-tests the packaged copy by running it as a separate process. If the overnight test fails, the job stops before the build. Push the fix to the same branch and watch that same pull request get a new result.
 
 ```mermaid
 flowchart LR
-  A["Clone your practice fork"] --> B["Confirm the green baseline"]
-  B --> C["Add an overnight test on a feature branch"]
-  C --> D["Open PR and observe red"]
-  D --> E["Fix and push to the same PR"]
-  E --> F["Review green and merge"]
-  F --> G["Download the main-branch build"]
+  A["Open or update a PR"] --> B["Install and check syntax"]
+  B --> C{"Unit tests pass?"}
+  C -->|No| D["Red check · build skipped"]
+  D -->|"Push a fix to the same branch"| A
+  C -->|Yes| E["Build and smoke-test"]
+  E -->|"Pass"| F["Review and merge"]
+  F --> G["Main runs CI and uploads the build"]
 ```
+
+**CI** is the feedback loop that turns your pull request red or green. The **delivery** exercise starts after the merge, when a successful push run on `main` publishes a ZIP containing the runnable calculator. That ZIP is the handoff. You can download it, unzip it, and run the exact files the workflow built. The lab ends there, before deployment. [Explore the delivery exercise](docs/06-delivery.md)
 
 ## Get a copy
 
+You’ll need **Git, Node.js 22 or newer with npm, and an editor** such as VS Code. Use a free GitHub account for the hosted pull request and artifact exercises. To practice locally, clone the public starter and run the same test and build commands on your machine.
+
+For the hosted exercises, select **Fork** on GitHub and create a copy under your account. In [partner mode](docs/partner.md), both learners use one shared fork.
+
 ### AI-assisted setup
 
-Fork the lab in your GitHub account for the hosted exercises. Open your AI coding assistant in the parent folder where you want the lab to live. Paste this prompt with your fork URL. For a local-only rehearsal, use `https://github.com/acanave/cicd-practice-lab.git`.
+Open your AI coding assistant in the parent folder where you want the lab to live. Paste this prompt with your fork URL. For a local-only rehearsal, use `https://github.com/acanave/cicd-practice-lab.git`.
 
 > Clone `YOUR-FORK-URL` into a new `cicd-practice-lab` folder here. If the folder already exists, ask me where to put the clone. Read `AGENTS.md` and `README.md` in the clone, then tell me how to open a terminal there. From that point on, coach me while I type the lab commands myself.
 
 ### Manual setup
 
-1. On GitHub, select **Fork** and create a copy under your account. For partner mode, use [one shared practice fork](docs/partner.md).
-2. Replace `YOUR-USERNAME` below with the fork owner's username.
+Replace `YOUR-USERNAME` with the fork owner’s username. For a local-only rehearsal, use `acanave`.
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/cicd-practice-lab.git
@@ -33,8 +47,11 @@ cd cicd-practice-lab
 git remote -v
 ```
 
-3. In VS Code, choose **File → Open Folder** and select `cicd-practice-lab`. Open **Terminal → New Terminal**. You can use `code .` if the VS Code command is on your PATH. The lab commands work in macOS/Linux shells, Git Bash, and PowerShell. If PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm`.
-4. Open **Actions** in your fork and enable workflows if prompted. For local-only practice, skip this step.
+In VS Code, choose **File → Open Folder** and select `cicd-practice-lab`. Open **Terminal → New Terminal**. You can also use `code .` if the VS Code command is on your PATH.
+
+### Run the starter
+
+Start here once the folder is open, regardless of how you cloned it. For hosted practice, open **Actions** in your fork and enable workflows if prompted.
 
 ```bash
 node --version
@@ -45,7 +62,7 @@ npm start -- 9 17
 npm test
 ```
 
-The calculator prints `480 minutes` and two baseline tests pass. The app uses whole hours on a 24-hour clock. Equal start and end times mean a zero-duration shift.
+You’ll see `480 minutes` for a 9 a.m. to 5 p.m. shift and two passing tests. This is your green baseline. If PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm`.
 
 ## Six modules
 
@@ -58,7 +75,7 @@ The calculator prints `480 minutes` and two baseline tests pass. The app uses wh
 | [5. Review and merge](docs/05-review.md) | 15 min | Review evidence and merged history |
 | [6. Inspect the build](docs/06-delivery.md) | 10 min | A working downloaded artifact |
 
-Work through the modules solo, try [partner mode](docs/partner.md), or run a session with the [instructor guide](docs/instructor.md). For a fully local rehearsal, clone the public source directly, run the same test and build commands, and use `git merge --no-ff feature/overnight-shift` on your local `main` after reviewing the diff. GitHub-hosted checks and artifact downloads require the fork.
+For a local-only rehearsal, skip the push and pull request steps. Review the diff yourself, switch to `main`, and run `git merge --no-ff feature/overnight-shift`. In Module 6, run the build from your local `dist/` folder.
 
 ## Resources and inspiration
 
@@ -67,6 +84,6 @@ Work through the modules solo, try [partner mode](docs/partner.md), or run a ses
 - Explore workflows, checks and artifacts. [GitHub Actions docs](https://docs.github.com/en/actions)
 - Read the projects that inspired this exercise. [Sam’s pipeline tutorial](https://github.com/masterudia/sturdy-happiness-pipeline-tutorial) · [WorkWindow CI](https://github.com/acanave/WorkWindow/blob/main/.github/workflows/ci.yml)
 
-See [Contributing](CONTRIBUTING.md) for improvements to the public lab.
+If you run the lab and find a step that could be clearer, we’d love to know where you got stuck. [Contribute to the lab](CONTRIBUTING.md)
 
 *Some pipelines start with two compadres and a conversation.*
