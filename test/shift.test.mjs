@@ -9,3 +9,7 @@ test('daytime shift lasts 480 minutes', () => {
 test('equal hours give a zero-duration shift', () => {
   assert.equal(shiftMinutes(9, 9), 0);
 });
+
+test('overnight shift lasts 480 minutes', () => {
+  assert.equal(shiftMinutes(22, 6), 480);
+});
