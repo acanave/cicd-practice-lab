@@ -1,3 +1,4 @@
 export function shiftMinutes(startHour, endHour) {
-  return (endHour - startHour) * 60;
+  const elapsedHours = (endHour - startHour + 24) % 24;
+  return elapsedHours * 60;
 }
