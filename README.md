@@ -1,6 +1,6 @@
 # CI/CD Practice Lab
 
-[![CI](https://github.com/acanave/cicd-practice-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/acanave/cicd-practice-lab/actions/workflows/ci.yml) [MIT license](LICENSE)
+[MIT license](LICENSE)
 
 We built this open-source lab so people could practice the work that happens between editing a file and shipping a change. You’ll use a small JavaScript command-line app to see what developers, reviewers, and automated checks each contribute. The exercises run on your machine and in your own GitHub fork, so you have room to experiment.
 
@@ -27,23 +27,23 @@ flowchart LR
 
 ## See it on GitHub
 
-These screenshots show what to look for in your own fork. The red and green runs come from the same [demo pull request](https://github.com/acanave/cicd-practice-lab/pull/1).
+These screenshots show what to look for in your own fork. The red and green runs come from two commits on the same demo pull request.
 
 ### 1. Red check after adding the test
 
-In your pull request, open **Checks → Validate**. The red × marks the failed job. Open **Run unit tests** to find the overnight assertion. The build step is skipped. [Open the failed run](https://github.com/acanave/cicd-practice-lab/actions/runs/47037574437)
+In your pull request, open **Checks → Validate**. The red × marks the failed job. Open **Run unit tests** to find the overnight assertion. The build step is skipped.
 
-![GitHub Actions run summary showing Failure and a red × beside Validate on pull request #1.](docs/images/github-red-check.png)
+![GitHub Actions workflow graph showing a red × beside the Validate job.](docs/images/github-red-check.png)
 
 ### 2. Green check after pushing the fix
 
-Push the fix to the same branch and open the latest run. Look for **Success** and the green check beside **Validate**. Open the job to see the tests, build, and smoke test pass. [Open the passing run](https://github.com/acanave/cicd-practice-lab/actions/runs/47037709241)
+Push the fix to the same branch and open the latest run. Look for **Success** and the green check beside **Validate**. Open the job to see the tests, build, and smoke test pass.
 
-![GitHub Actions run summary showing Success and a green check beside Validate on pull request #1.](docs/images/github-green-check.png)
+![GitHub Actions workflow graph showing a green check beside the Validate job.](docs/images/github-green-check.png)
 
 ### 3. Download the build from a successful main run
 
-After merging in your fork, go to **Actions → CI**, open the successful push run for `main`, and scroll to **Artifacts**. Sign in to download **shift-calculator**, then extract the ZIP. The screenshot shows the artifact from a successful push to the public starter. [See the artifact on GitHub](https://github.com/acanave/cicd-practice-lab/actions/runs/47034527977#artifacts)
+After merging in your fork, go to **Actions → CI**, open the successful push run for `main`, and scroll to **Artifacts**. Sign in to download **shift-calculator**, then extract the ZIP.
 
 ![GitHub Actions Artifacts panel listing the downloadable shift-calculator build.](docs/images/github-build-artifact.png)
 
@@ -53,18 +53,20 @@ You’ll need **Git, Node.js 22 or newer with npm, and an editor** such as VS Co
 
 For the hosted exercises, select **Fork** on GitHub and create a copy under your account. In [partner mode](docs/partner.md), both learners use one shared fork.
 
+On the repository you want to clone, select **Code → HTTPS** and copy the URL. Use your fork for hosted practice or this repository for a local-only rehearsal.
+
 ### AI-assisted setup
 
-Open your AI coding assistant in the parent folder where you want the lab to live. Paste this prompt with your fork URL. For a local-only rehearsal, use `https://github.com/acanave/cicd-practice-lab.git`.
+Open your AI coding assistant in the parent folder where you want the lab to live. Paste this prompt with the URL you copied.
 
-> Clone `YOUR-FORK-URL` into a new `cicd-practice-lab` folder here. If the folder already exists, ask me where to put the clone. Read `AGENTS.md` and `README.md` in the clone, then tell me how to open a terminal there. From that point on, coach me while I type the lab commands myself.
+> Clone `YOUR-REPO-URL` into a new `cicd-practice-lab` folder here. If the folder already exists, ask me where to put the clone. Read `AGENTS.md` and `README.md` in the clone, then tell me how to open a terminal there. From that point on, coach me while I type the lab commands myself.
 
 ### Manual setup
 
-Replace `YOUR-USERNAME` with the fork owner’s username. For a local-only rehearsal, use `acanave`.
+Replace `YOUR-REPO-URL` with the URL you copied.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/cicd-practice-lab.git
+git clone YOUR-REPO-URL cicd-practice-lab
 cd cicd-practice-lab
 git remote -v
 ```
@@ -99,12 +101,11 @@ You’ll see `480 minutes` for a 9 a.m. to 5 p.m. shift and two passing tests. T
 
 For a local-only rehearsal, skip the push and pull request steps. Review the diff yourself, switch to `main`, and run `git merge --no-ff feature/overnight-shift`. In Module 6, run the build from your local `dist/` folder.
 
-## Resources and inspiration
+## Resources
 
 - Install the tools and learn the editor. [Git](https://git-scm.com/downloads) · [Node.js](https://nodejs.org/en/download) · [VS Code](https://code.visualstudio.com/docs)
 - Practice commits, branches and pull requests. [Pro Git](https://git-scm.com/book/en/v2) · [GitHub Skills](https://skills.github.com/)
 - Explore workflows, checks and artifacts. [GitHub Actions docs](https://docs.github.com/en/actions)
-- Read the projects that inspired this exercise. [Sam’s pipeline tutorial](https://github.com/masterudia/sturdy-happiness-pipeline-tutorial) · [WorkWindow CI](https://github.com/acanave/WorkWindow/blob/main/.github/workflows/ci.yml)
 
 If you run the lab and find a step that could be clearer, we’d love to know where you got stuck. [Contribute to the lab](CONTRIBUTING.md)
 

@@ -30,6 +30,4 @@ flowchart LR
 | Continuous delivery | Validated code is kept ready for release. The downloadable build demonstrates packaging and handoff |
 | Continuous deployment | Every qualifying change goes live automatically after the required checks |
 
-WorkWindow applies the same pattern to a larger application, with formatting and lint checks, automated tests, a production build, and Playwright checks. The lab uses syntax checking, Node unit tests, a file-copy build, and a CLI smoke test. [WorkWindow workflow](https://github.com/acanave/WorkWindow/blob/main/.github/workflows/ci.yml)
-
 **Checkpoint** · Run the built calculator and explain which step would have to be added to deploy it.
