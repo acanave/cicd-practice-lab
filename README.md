@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/acanave/cicd-practice-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/acanave/cicd-practice-lab/actions/workflows/ci.yml) [MIT license](LICENSE)
 
-A shift starts at 10 p.m. and ends at 6 a.m. Our calculator says it lasted **−960 minutes**. Your job is to turn that bug into a failing test, get the fix through review, and download a build you can run.
-
 We built this open-source lab so people could practice the work that happens between editing a file and shipping a change. You’ll use a small JavaScript command-line app to see what developers, reviewers, and automated checks each contribute. The exercises run on your machine and in your own GitHub fork, so you have room to experiment.
+
+**Practice scenario.** A worker starts a shift at 10 p.m. and clocks out at 6 a.m. The shift calculator reports **−960 minutes** for an eight-hour shift. Your job is to capture the bug with a failing test, get the fix through review, and download a build you can run.
 
 **Who it’s for.** New developers, students, IT pros getting into DevOps, and anyone who’s seen a red check on a pull request and wondered what to do next. If you’ve opened a terminal and edited a file, you’re ready. Set aside **65–80 minutes** and go [solo](docs/01-setup.md), [pair up](docs/partner.md), or [teach it](docs/instructor.md).
 
